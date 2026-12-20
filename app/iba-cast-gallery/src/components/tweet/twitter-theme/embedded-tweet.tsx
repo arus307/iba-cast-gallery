@@ -11,10 +11,9 @@ import { TweetReplies } from "./tweet-replies";
 import { QuotedTweet } from "./quoted-tweet/index";
 import { enrichTweet } from "../utils";
 import { useMemo, useState } from "react";
-import { Button, Stack, Grid } from "@mui/material";
-import CastChip from "components/CastChip";
+import { Button } from "@mui/material";
 import type { CastDto } from "@iba-cast-gallery/types";
-import FavoriteButton from "components/tweet/twitter-theme/favorite-button";
+import { TweetFooter } from "./tweet-footer";
 
 type Props = {
   tweet: Tweet;
@@ -46,39 +45,15 @@ export const EmbeddedTweet = ({ tweet: t, components, taggedCasts }: Props) => {
       <TweetInfo tweet={tweet} />
       {displayTweet && <TweetActions tweet={tweet} />}
       {displayTweet && <TweetReplies tweet={tweet} />}
-      <Grid container alignItems="center">
-        <Grid size="grow">
-          <Stack
-            direction="row"
-            spacing={0.5}
-            alignItems={"center"}
-            useFlexGap
-            sx={{ width: "100%", flexWrap: "wrap" }}
-          >
-            {taggedCasts
-              .sort((a, b) => a.order - b.order)
-              .map((a) => (
-                <CastChip
-                  key={a.cast.id}
-                  cast={a.cast}
-                  dataTestId={`cast-tag-${a.order}`}
-                />
-              ))}
-          </Stack>
-        </Grid>
-        <Grid>
-          <FavoriteButton tweetId={tweet.id_str} />
-        </Grid>
-        <Grid>
-          <Button
-            size="small"
-            variant="outlined"
-            onClick={() => setDisplayTweet(!displayTweet)}
-          >
-            {displayTweet ? "画像のみ表示" : "詳細表示"}
-          </Button>
-        </Grid>
-      </Grid>
+      <TweetFooter id={tweet.id_str} taggedCasts={taggedCasts}>
+        <Button
+          size="small"
+          variant="outlined"
+          onClick={() => setDisplayTweet(!displayTweet)}
+        >
+          {displayTweet ? "画像のみ表示" : "詳細表示"}
+        </Button>
+      </TweetFooter>
     </TweetContainer>
   );
 };
