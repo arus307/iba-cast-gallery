@@ -15,6 +15,7 @@
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
     "@iba-cast-gallery/dao": "workspace:*",
+    "@iba-cast-gallery/tweet-embed": "workspace:*",
     "@iba-cast-gallery/types": "workspace:*",
     "@mui/material": "^7.3.6",
     "@mui/material-nextjs": "^7.3.6",

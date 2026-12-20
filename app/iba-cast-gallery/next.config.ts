@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: true, //エラー調査のため一時的に
   transpilePackages: [
     "@iba-cast-gallery/dao",
+    "@iba-cast-gallery/tweet-embed",
     "@iba-cast-gallery/types"
   ],
   images: {

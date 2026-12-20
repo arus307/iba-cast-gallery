@@ -1,6 +1,6 @@
 'use client'
 
-import { OfficialTweet } from './official-tweet'
+import { OfficialTweet } from '@iba-cast-gallery/tweet-embed'
 import { TweetContainer } from './twitter-theme/tweet-container'
 import { TweetFooter } from './twitter-theme/tweet-footer'
 import { type ReactNode } from 'react'
