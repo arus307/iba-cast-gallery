@@ -55,7 +55,7 @@ export function OfficialTweet({ id }: { id: string }) {
   return <>
     <div ref={host} />
     {renderedId !== id && (
-      <a href={`https://x.com/i/status/${id}`} target="_blank" rel="noopener noreferrer">
+      <a href={`https://x.com/i/status/${encodeURIComponent(id)}`} target="_blank" rel="noopener noreferrer">
         Xで投稿を見る
       </a>
     )}
