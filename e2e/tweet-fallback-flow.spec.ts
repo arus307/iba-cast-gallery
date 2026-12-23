@@ -31,6 +31,7 @@ test("取得失敗時は同じ投稿を公式表示に切り替え、お気に�
   const card = page.locator('[data-testid^="tweet-container-"]:not([data-testid="tweet-container-undefined"])').first();
   const id = (await card.getAttribute("data-testid"))!.replace("tweet-container-", "");
   await expect(card.getByText(`公式表示 ${id}`)).toBeVisible();
+  await expect(card.getByText(`公式表示 ${id}`)).toHaveAttribute("data-theme", "dark");
   await expect(card.getByRole("button", { name: "favorite", exact: true })).toBeVisible();
   await expect(card.getByRole("link", { name: "Xで投稿を見る" })).toHaveCount(0);
   expect(widgetRequests).toBe(1);
@@ -76,6 +77,7 @@ test.describe("管理画面の投稿プレビュー", () => {
     await page.getByTestId("tweet-id-input").fill(id);
     const card = page.getByTestId(`tweet-container-${id}`);
     await expect(card.getByText(`公式表示 ${id}`, { exact: true })).toBeVisible();
+    await expect(card.getByText(`公式表示 ${id}`, { exact: true })).toHaveAttribute("data-theme", "dark");
     await expect(card.getByRole("button", { name: "詳細表示" })).toHaveCount(0);
   });
 });

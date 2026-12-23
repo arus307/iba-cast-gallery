@@ -16,8 +16,9 @@ export async function mockTweet(page: Page, id: string) {
   }));
 }
 
-export const widgetStub = `window.twttr = { widgets: { async createTweet(id, host) {
+export const widgetStub = `window.twttr = { widgets: { async createTweet(id, host, options) {
   const article = document.createElement('article');
+  article.dataset.theme = options.theme;
   article.textContent = '公式表示 ' + id;
   host.append(article);
   return article;

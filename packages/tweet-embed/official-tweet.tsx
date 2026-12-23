@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 
 type Widgets = {
-  createTweet(id: string, container: HTMLElement, options: { lang: string; dnt: boolean }): Promise<HTMLElement | undefined>
+  createTweet(id: string, container: HTMLElement, options: { lang: string; dnt: boolean; theme: 'light' | 'dark' }): Promise<HTMLElement | undefined>
 }
 
 type WidgetWindow = Window & { twttr?: { widgets?: Widgets } }
@@ -44,7 +44,7 @@ export function OfficialTweet({ id }: { id: string }) {
     host.current?.appendChild(container)
     loadWidgets().then(async (widgets) => {
       if (!container.isConnected) return
-      const embed = await widgets.createTweet(id, container, { lang: 'ja', dnt: true })
+      const embed = await widgets.createTweet(id, container, { lang: 'ja', dnt: true, theme: 'dark' })
       if (embed && container.isConnected) setRenderedId(id)
     }).catch(() => {
       // ウィジェットがブロックされた場合も投稿リンクから開ける。
