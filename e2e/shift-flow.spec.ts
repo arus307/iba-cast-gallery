@@ -1,3 +1,4 @@
+import { mockTweet } from './lib/mock-tweet';
 import { test, expect } from '@playwright/test';
 import { getTestCasts } from './lib/test-data';
 
@@ -294,6 +295,7 @@ if (!testCast) {
 
         test('ソースツイートを登録するとリンクが表示され、クリックでダイアログにツイートが表示されること', async ({ page }) => {
             const tweetId = '1954740195934474563';
+            await mockTweet(page, tweetId);
 
             // シフト登録ページへ移動（キャスト一覧と既存データの読み込みを待機）
             // fetchExisting のレスポンスまで待つことで、ツイート入力フィールドが
@@ -354,6 +356,7 @@ if (!testCast) {
 
         test('ソースなしの行に「追加」からツイートを登録できること', async ({ page }) => {
             const tweetId = '1954740195934474563';
+            await mockTweet(page, tweetId);
 
             // シフト登録ページへ移動（キャスト一覧と既存データの読み込みを待機）
             await Promise.all([

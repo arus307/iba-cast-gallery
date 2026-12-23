@@ -1,0 +1,9 @@
+{
+  "name": "@iba-cast-gallery/tweet-embed",
+  "version": "1.0.0",
+  "private": true,
+  "exports": "./official-tweet.tsx",
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}

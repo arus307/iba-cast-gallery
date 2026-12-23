@@ -1,5 +1,8 @@
 'use client'
 
+import { OfficialTweet } from '@iba-cast-gallery/tweet-embed'
+import { TweetContainer } from './twitter-theme/tweet-container'
+import { TweetFooter } from './twitter-theme/tweet-footer'
 import { type ReactNode } from 'react'
 import {
   EmbeddedTweet,
@@ -43,8 +46,17 @@ export const Tweet = ({
 
   if (isLoading) return fallback
   if (error || !data) {
+    const failure = onError ? onError(error) : error
+    if (id && !components?.TweetNotFound) {
+      return (
+        <TweetContainer dataTestId={id}>
+          <OfficialTweet key={id} id={id} />
+          <TweetFooter id={id} taggedCasts={taggedCasts} />
+        </TweetContainer>
+      )
+    }
     const NotFound = components?.TweetNotFound || TweetNotFound
-    return <NotFound error={onError ? onError(error) : error} />
+    return <NotFound error={failure} />
   }
 
   return <EmbeddedTweet tweet={data} components={components} taggedCasts={taggedCasts} />

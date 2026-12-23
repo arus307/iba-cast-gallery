@@ -11,8 +11,9 @@ import { TweetReplies } from "./tweet-replies";
 import { QuotedTweet } from "./quoted-tweet/index";
 import { enrichTweet } from "../utils";
 import { useMemo, useState } from "react";
-import { Button, Stack, Grid } from "@mui/material";
-import CastChip, { type CastChipCast } from "components/CastChip";
+import { Button, Grid } from "@mui/material";
+import { TweetCastTags } from "./tweet-cast-tags";
+import type { CastChipCast } from "components/CastChip";
 
 type Props = {
   tweet: Tweet;
@@ -42,21 +43,7 @@ export const EmbeddedTweet = ({ tweet: t, components, taggedCasts }: Props) => {
       {displayTweet && <TweetReplies tweet={tweet} />}
       <Grid container alignItems="center">
         <Grid size="grow">
-          <Stack
-            direction="row"
-            spacing={0.5}
-            alignItems={"center"}
-            useFlexGap
-            sx={{ width: "100%", flexWrap: "wrap" }}
-          >
-            {taggedCasts.map((cast, index) => (
-              <CastChip
-                key={cast.id}
-                cast={cast}
-                dataTestId={`cast-tag-${index + 1}`}
-              />
-            ))}
-          </Stack>
+          <TweetCastTags taggedCasts={taggedCasts} />
         </Grid>
         <Grid>
           <Button

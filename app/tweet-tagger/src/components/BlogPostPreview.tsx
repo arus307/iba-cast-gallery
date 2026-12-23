@@ -11,6 +11,7 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+import { OfficialTweet } from "@iba-cast-gallery/tweet-embed";
 import dayjs from "dayjs";
 import { useTweet } from "react-tweet";
 
@@ -52,9 +53,7 @@ export default function BlogPostPreview({
             </Typography>
           )}
           {postId && !isLoading && (!tweet || error) && (
-            <Typography variant="body2" color="text.secondary">
-              ポスト本文を取得できませんでした。Xのポストを確認してください。
-            </Typography>
+            <OfficialTweet key={postId} id={postId} />
           )}
           <Typography variant="body2">
             画像ギャラリーには載せず、BLOG一覧とタグ付けしたキャストのBLOGタブに表示されます。

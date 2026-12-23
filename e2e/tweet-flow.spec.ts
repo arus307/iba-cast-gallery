@@ -1,3 +1,4 @@
+import { mockTweet } from './lib/mock-tweet';
 import { test, expect } from '@playwright/test';
 
 // This is a placeholder for the admin email.
@@ -16,6 +17,7 @@ test.describe('Tweet Tagger and Gallery Flow', () => {
 
     test.beforeEach(async ({page})=>{
         await login(page);
+        await mockTweet(page, tweetId);
     })
 
     test('管理画面から登録したポストがギャラリーに表示されること', async ({ page }) => {
